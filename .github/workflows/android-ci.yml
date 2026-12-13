@@ -17,6 +17,16 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
+      - name: Extract uploaded source archive
+        shell: bash
+        run: |
+          if [ ! -f "SinaAI/gradlew" ] && [ ! -f "gradlew" ]; then
+            archive="$(find . -maxdepth 2 -type f -iname 'SinaAI-0.1.2-source*.zip' -print -quit)"
+            if [ -n "$archive" ]; then
+              unzip -o "$archive" -d .
+            fi
+          fi
+
       - name: Locate Android project
         shell: bash
         run: |
@@ -25,7 +35,7 @@ jobs:
           elif [ -f "gradlew" ]; then
             echo "PROJECT_DIR=." >> "$GITHUB_ENV"
           else
-            echo "Gradle wrapper not found. Upload the SinaAI source project." >&2
+            echo "Gradle wrapper or source archive not found." >&2
             exit 1
           fi
 
