@@ -5,9 +5,10 @@ import com.sinaai.app.domain.*
 import com.sinaai.app.memory.*
 import com.sinaai.app.presentation.ChatSession
 import kotlinx.coroutines.*
-import com.sun.net.httpserver.HttpServer
 import java.io.File
-import java.net.InetSocketAddress
+import java.net.InetAddress
+import java.net.ServerSocket
+import kotlin.concurrent.thread
 import kotlinx.coroutines.flow.*
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -17,19 +18,32 @@ class CoreTest {
     private fun result(p: AiProvider) = runBlocking {
         try { p.respond(hi).toList().joinToString("") } catch (e: AiException) { e.error.name }
     }
+    /**
+     * Answers one HTTP request with [code] and [body]. A plain socket, because com.sun.net.httpserver
+     * is not on the Android unit-test compile classpath.
+     */
     private fun served(code: Int, body: String = "", type: String = "application/json"): String {
-        val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
-        server.createContext("/") {
-            it.requestBody.readBytes()
-            it.responseHeaders.add("Content-Type", type)
-            it.sendResponseHeaders(code, if (body.isEmpty()) -1 else body.toByteArray().size.toLong())
-            if (body.isNotEmpty()) it.responseBody.write(body.toByteArray())
-            it.close()
+        val server = ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"))
+        val thread = thread {
+            runCatching {
+                server.accept().use { socket ->
+                    val input = socket.getInputStream().bufferedReader()
+                    var length = 0
+                    while (true) {
+                        val line = input.readLine() ?: break
+                        if (line.isEmpty()) break
+                        if (line.startsWith("Content-Length:", ignoreCase = true)) length = line.substringAfter(":").trim().toInt()
+                    }
+                    repeat(length) { input.read() }
+                    val bytes = body.toByteArray()
+                    val head = "HTTP/1.1 $code X\r\nContent-Type: $type\r\nContent-Length: ${bytes.size}\r\nConnection: close\r\n\r\n"
+                    socket.getOutputStream().apply { write(head.toByteArray()); write(bytes); flush() }
+                }
+            }
         }
-        server.start()
         return try {
-            result(CloudAiProvider({ "http://127.0.0.1:" + server.address.port }, allowed = { true }))
-        } finally { server.stop(0) }
+            result(CloudAiProvider({ "http://127.0.0.1:" + server.localPort }, allowed = { true }))
+        } finally { server.close(); thread.join(2_000) }
     }
     private fun fake(available: Boolean, block: () -> Flow<String>) = object : AiProvider {
         override val isAvailable = available
