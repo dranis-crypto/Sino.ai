@@ -1,0 +1,37 @@
+<resources>
+    <string name="thinking">Thinking…</string>
+    <string name="empty">Start a new conversation with Sina</string>
+    <string name="hint">Type a message</string>
+    <string name="send">Send</string>
+    <string name="attach">Attach (coming soon)</string>
+    <string name="voice">Voice (coming soon)</string>
+    <string name="soon">Attachments and voice are coming soon</string>
+    <string name="new">New conversation</string>
+    <string name="settings">Settings</string>
+    <string name="mode">AI mode</string>
+    <string name="cloud">Cloud</string>
+    <string name="local">Local</string>
+    <string name="auto">Automatic</string>
+    <string name="close">Close</string>
+    <string name="lang">العربية</string>
+    <string name="not_configured">The AI engine has not been connected yet.</string>
+    <string name="no_local">The local model is not available in this version.</string>
+    <string name="offline">Connection failed. Check your internet.</string>
+    <string name="api">The AI service returned an error.</string>
+    <string name="invalid">The service sent an invalid response.</string>
+    <string name="unexpected">An unexpected error occurred.</string>
+    <string name="stop">Stop</string>
+    <string name="retry">Retry</string>
+    <string name="copy">Copy</string>
+    <string name="endpoint">Server URL (https)</string>
+    <string name="save">Save</string>
+    <string name="server">The server is unavailable or timed out.</string>
+    <string name="auth">The access token was rejected.</string>
+    <string name="rate">Rate limit reached. Try again later.</string>
+    <string name="history">History</string>
+    <string name="delete">Delete</string>
+    <string name="test">Test connection</string>
+    <string name="checking">Checking server…</string>
+    <string name="connected">Server connected</string>
+    <string name="token">Device token (blank = unchanged)</string>
+</resources>

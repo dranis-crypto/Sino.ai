@@ -1,0 +1,37 @@
+<resources>
+    <string name="thinking">جارٍ التفكير…</string>
+    <string name="empty">ابدأ محادثة جديدة مع سينا</string>
+    <string name="hint">اكتب رسالتك</string>
+    <string name="send">إرسال</string>
+    <string name="attach">إرفاق (قريبًا)</string>
+    <string name="voice">صوت (قريبًا)</string>
+    <string name="soon">المرفقات والصوت قريبًا</string>
+    <string name="new">محادثة جديدة</string>
+    <string name="settings">الإعدادات</string>
+    <string name="mode">وضع الذكاء</string>
+    <string name="cloud">سحابي</string>
+    <string name="local">محلي</string>
+    <string name="auto">تلقائي</string>
+    <string name="close">إغلاق</string>
+    <string name="lang">English</string>
+    <string name="not_configured">لم يتم ربط محرك الذكاء الاصطناعي بعد.</string>
+    <string name="no_local">النموذج المحلي غير متاح في هذا الإصدار.</string>
+    <string name="offline">تعذر الاتصال. تحقق من الإنترنت.</string>
+    <string name="api">خطأ من خدمة الذكاء الاصطناعي.</string>
+    <string name="invalid">وصل رد غير صالح من الخدمة.</string>
+    <string name="unexpected">حدث خطأ غير متوقع.</string>
+    <string name="stop">إيقاف</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="copy">نسخ</string>
+    <string name="endpoint">رابط الخادم (https)</string>
+    <string name="save">حفظ</string>
+    <string name="server">الخادم غير متاح أو انتهت المهلة.</string>
+    <string name="auth">رمز الوصول غير صحيح.</string>
+    <string name="rate">تم بلوغ حد الطلبات. حاول لاحقًا.</string>
+    <string name="history">السجل</string>
+    <string name="delete">حذف</string>
+    <string name="test">اختبار الاتصال</string>
+    <string name="checking">جارٍ فحص الخادم…</string>
+    <string name="connected">الخادم متصل</string>
+    <string name="token">رمز الجهاز (فارغ = بلا تغيير)</string>
+</resources>
