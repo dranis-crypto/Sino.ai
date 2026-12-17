@@ -57,7 +57,7 @@ fun ChatScreen(onToggleLanguage: () -> Unit, vm: ChatViewModel = viewModel()) {
                 },
                 actions = {
                     IconButton(onClick = { showHistory = true }) { Icon(Icons.Default.History, stringResource(R.string.history)) }
-                    IconButton(onClick = { vm.session.newConversation(); draft = "" }) { Icon(Icons.Default.AddComment, stringResource(R.string.new)) }
+                    IconButton(onClick = { vm.session.newConversation(); draft = "" }) { Icon(Icons.Default.AddComment, stringResource(R.string.new_chat)) }
                     IconButton(onClick = { showSettings = true }) { Icon(Icons.Default.Settings, stringResource(R.string.settings)) }
                 })
         },
